@@ -122,7 +122,7 @@ with open(csv_path, "a", newline="", encoding="utf-8") as file:
         if key == ord("q"):
             break
 
-        if points is not None and time.time() - last_save_time >= 1.5:
+        if points is not None and time.time() - last_save_time >= 1.0:
          writer.writerow([label] + points.flatten().tolist())
          file.flush()
          count += 1
