@@ -1,0 +1,7 @@
+{
+  "name": "Türk İşaret Dili Tanıma",
+  "description": "MediaPipe el iskeleti ve MLP sinir ağı ile gerçek zamanlı Türk İşaret Dili (TİD) alfabe tanıma, veri toplama ve model eğitimi uygulaması.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
