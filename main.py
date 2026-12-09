@@ -1,9 +1,21 @@
 """
 Kullanım (proje kök klasöründen):
-    python main.py collect                      # veri topla
+
+  Harfler
+    python main.py collect                      # harf verisi topla
     python main.py train [--test-person ali] [--rf]
-    python main.py live                         # canlı tanıma (basit pencere)
-    python main.py app                          # arayüzlü uygulama
+    python main.py live                         # canlı harf tanıma (basit pencere)
+
+  Kelimeler
+    python main.py import-csv <mediapipe_output_*.csv ...>   # hazır AUTSL landmark CSV'leri
+    python main.py autsl --videos <klasör> --labels <csv> [--split train]
+    python main.py collect-words                # kendi kelime kaydın
+    python main.py train-words [--epochs 80]
+    python main.py live-words                   # canlı kelime tanıma (basit pencere)
+
+  Arayüz
+    python main.py app [--source video.mp4]     # arayüzlü uygulama (PySide6)
+    python main.py app-tk                       # eski Tkinter arayüzü (sadece harf)
 """
 import sys
 
@@ -11,7 +23,13 @@ MODES = {
     "collect": "src.training.collect_data",
     "train": "src.training.train_mlp",
     "live": "src.recognition.live_recognition",
-    "app": "src.interface.app",
+    "import-csv": "src.training.import_landmark_csv",
+    "autsl": "src.training.extract_autsl",
+    "collect-words": "src.training.collect_words",
+    "train-words": "src.training.train_words",
+    "live-words": "src.recognition.live_words",
+    "app": "src.interface.qt_app",
+    "app-tk": "src.interface.app",
 }
 
 if __name__ == "__main__":
